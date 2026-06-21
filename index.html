@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensaya-Digital - Inicio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="main-header" id="main-header">
+        <div class="header-left">
+            <button id="btn-global-home" class="btn-link btn-back-home hidden"
+                aria-label="Volver a la pantalla de inicio">
+                🏠 Volver al Inicio
+            </button>
+            <div id="header-logo-container">
+                <img src="logo.png" alt="Ensaya-Digital Logo" class="logo-img">
+            </div>
+        </div>
+        <div id="auth-section" class="auth-container">
+            <button id="btn-login" class="btn btn-secondary">Acceder</button>
+            <div id="user-profile" class="user-profile hidden">
+                <span class="user-avatar">👤</span>
+                <span id="user-name-display" class="user-name">Hola, Usuario</span>
+                <button id="btn-logout" class="btn-logout-icon" title="Cerrar Sesión">📤</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <div class="main-tabs">
+            <button id="tab-practicas" class="tab-btn active">🎯 Simulaciones Disponibles</button>
+            <button id="tab-logros" class="tab-btn">🏆 Mis Logros y Progreso</button>
+        </div>
+
+        <div id="view-practicas" class="view-section">
+            <section class="welcome-section">
+                <h2>¿Qué deseas aprender a usar hoy?</h2>
+                <p>Selecciona una de las siguientes simulaciones para empezar a practicar de forma segura.</p>
+            </section>
+
+            <section class="cards-grid">
+                <div class="card" data-simulacion="crear-usuario">
+                    <div class="card-icon">🔐</div>
+                    <h3>Aprende a crear un usuario</h3>
+                    <p>Aprende a registrarte en páginas web y crear contraseñas seguras.</p>
+                    <button class="btn btn-primary btn-iniciar" data-target="crear-usuario">Iniciar Práctica</button>
+                </div>
+
+                <div class="card" data-simulacion="mensajes-fraudulentos">
+                    <div class="card-icon">✉️</div>
+                    <h3>Aprende a identificar mensajes de texto fraudulentos</h3>
+                    <p>Identifica mensajes de texto falsos que llegan al celular para evitar que nos engañen.</p>
+                    <button class="btn btn-primary btn-iniciar" data-target="mensajes-fraudulentos">Iniciar Práctica</button>
+                </div>
+
+                <div class="card" data-simulacion="transferencias-bancarias">
+                    <div class="card-icon">🏦</div>
+                    <h3>Aprende a hacer transferencias bancarias</h3>
+                    <p>Simula el envío de dinero desde tu celular de forma guiada y segura.</p>
+                    <button class="btn btn-primary btn-iniciar" data-target="transferencias-bancarias">Iniciar Práctica</button>
+                </div>
+            </section>
+        </div>
+
+        <div id="view-logros" class="view-section hidden">
+            <div class="achievements-container">
+                <h2>🏆 Panel de Logros Guardados</h2>
+                <p class="achievements-subtitle">Monitorea los resultados de tus intentos independientes y vuelve a repasar las simulaciones cuando quieras.</p>
+                
+                <div class="achievements-grid">
+                    <div class="achievement-card" id="card-achieve-sms">
+                        <div class="achievement-icon">📱</div>
+                        <div class="achievement-info">
+                            <h3>Identificar Mensajes de Texto Falsos</h3>
+                            <p id="sms-status-text" class="status-text">Aún no has realizado esta práctica de forma independiente.</p>
+                            <div class="progress-bar-container hidden" id="sms-progress-container">
+                                <div id="sms-progress-bar" class="progress-bar"></div>
+                            </div>
+                        </div>
+                        <div class="achievement-action">
+                            <span id="sms-score-badge" class="score-badge hidden">0 / 10</span>
+                            <button id="btn-reintentar-sms" class="btn btn-secondary hidden">🔄 Volver a practicar</button>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card locked" id="card-achieve-signup">
+                        <div class="achievement-icon">🔑</div>
+                        <div class="achievement-info">
+                            <h3>Crear un Usuario Seguro</h3>
+                            <p id="signup-status-text" class="status-text">Aún no has realizado esta práctica de forma independiente.</p>
+                            <div class="progress-bar-container hidden" id="signup-progress-container">
+                                <div id="signup-progress-bar" class="progress-bar"></div>
+                            </div>
+                        </div>
+                        <div class="achievement-action">
+                            <span id="signup-score-badge" class="score-badge hidden">0 / 10</span>
+                            <button id="btn-reintentar-signup" class="btn btn-secondary hidden">🔄 Volver a practicar</button>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card locked" id="card-achieve-bank">
+                        <div class="achievement-icon">💸</div>
+                        <div class="achievement-info">
+                            <h3>Enviar Dinero Digital</h3>
+                            <p id="bank-status-text" class="status-text">Aún no has realizado esta práctica de forma independiente.</p>
+                            <div class="progress-bar-container hidden" id="bank-progress-container">
+                                <div id="bank-progress-bar" class="progress-bar"></div>
+                            </div>
+                        </div>
+                        <div class="achievement-action">
+                            <span id="bank-score-badge" class="score-badge hidden">0 / 10</span>
+                            <button id="btn-reintentar-bank" class="btn btn-secondary hidden">🔄 Volver a practicar</button>
+                        </div>
+                    </div>
+                            <button id="btn-reintentar-bank" class="btn btn-secondary hidden">🔄 Volver a practicar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+
+    <section id="simulation-screen" class="simulation-container hidden">
+        <div class="simulation-layout">
+
+            <div class="simulation-controls">
+                <h2>Simulación en curso</h2>
+                <p class="sim-instructions">Nos llegó un nuevo mensaje al celular. Analicemos con atención los detalles
+                    antes de tomar una decisión.</p>
+
+                <button id="btn-no-se-que-hacer" class="btn btn-warning">🤔 No sé qué hacer</button>
+            </div>
+
+            <div class="phone-wrapper">
+                <div class="phone-device">
+                    <div class="phone-screen">
+
+                        <div class="phone-status-bar">
+                            <span>10:30 AM</span>
+                            <span>🔋 95%</span>
+                        </div>
+
+                        <div id="phone-inbox" class="phone-app-view">
+                            <div class="app-header">💬 Mensajes</div>
+                            <div class="message-list">
+                                <div id="sms-row-fraudulent" class="sms-row unread">
+                                    <div class="sms-avatar">⚠️</div>
+                                    <div class="sms-preview">
+                                        <span class="sms-sender">Banco Central (Urgente)</span>
+                                        <p class="sms-snippet">Su cuenta ha sido bloqueada por seguridad. Ingrese a...
+                                        </p>
+                                    </div>
+                                    <span class="unread-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="phone-message-detail" class="phone-app-view hidden">
+                            <div class="app-header-chat">
+                                <span id="btn-back-to-inbox" class="chat-back">⬅️</span>
+                                <div class="chat-contact-info">
+                                    <strong>Banco Central (Urgente)</strong>
+                                    <span class="sms-phone-number">+57 321 000 0000</span>
+                                </div>
+                                <button id="btn-action-real-delete" class="btn-chat-delete"
+                                    title="Borrar mensaje">🗑️</button>
+                            </div>
+
+                            <div class="chat-body">
+                                <div class="sms-body-bubble">
+                                    <p><strong>🚨 ALERTA DE SEGURIDAD:</strong> Detectamos un retiro sospechoso en su
+                                        cuenta. Para evitar el bloqueo total, ingrese YA mismo aquí para confirmar su
+                                        identidad:
+                                        <span class="sms-link-real"
+                                            id="target-link-real">www.bancocentral-seguro-actualiza.com</span>
+                                    </p>
+                                    <div id="highlight-sender" class="tutorial-highlight hidden"
+                                        style="top: -60px; height: 50px;"></div>
+                                    <div id="highlight-link" class="tutorial-highlight hidden"></div>
+                                    <div id="highlight-delete" class="tutorial-highlight hidden"
+                                        style="position: fixed; top: 105px; right: 30px; width: 45px; height: 45px; border-radius: 50%;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-footer-input">
+                                <input type="text" id="phone-chat-input" placeholder="Escribir mensaje de respuesta..."
+                                    aria-label="Responder al SMS">
+                                <button id="btn-action-real-send" class="btn-chat-send"
+                                    aria-label="Enviar respuesta">➡️</button>
+                            </div>
+                        </div>
+
+                        <!-- VISTA APP BANCARIA (NUEVO) -->
+                        <div id="phone-bank-app" class="phone-app-view bank-app hidden">
+                            <div id="bank-home" class="bank-view">
+                                <div class="bank-header-app">
+                                    <span class="bank-logo">🏦 Banco Seguro</span>
+                                    <span id="btn-bank-support" class="bank-support-icon" title="Soporte Técnico">🎧</span>
+                                    <div class="bank-user-thumb">JD</div>
+                                </div>
+                                <div class="bank-content">
+                                    <!-- Banner de Phishing (Error Case) -->
+                                    <div id="bank-phishing-banner" class="bank-alert-banner">
+                                        🚨 ALERTA: Tu cuenta requiere validación. <a href="#" id="link-phishing-bank">Verifica aquí.</a>
+                                    </div>
+                                    <div class="account-card">
+                                        <span class="account-label">Ahorros ****1234</span>
+                                        <span class="account-balance">$ 1'250.000</span>
+                                    </div>
+                                    <div class="bank-quick-actions">
+                                        <button id="btn-bank-goto-transfer" class="btn-bank-action">
+                                            <span class="action-icon">💸</span>
+                                            <span class="action-label">Transferir</span>
+                                            <div id="highlight-bank-transfer" class="tutorial-highlight hidden" style="top:0; left:0; width:100%; height:100%;"></div>
+                                        </button>
+                                        <button class="btn-bank-action">
+                                            <span class="action-icon">🧾</span>
+                                            <span class="action-label">Pagar</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="bank-transfer-form" class="bank-view hidden" style="position:relative;">
+                                <div class="bank-header-app">
+                                    <span id="btn-bank-back-home" class="bank-back">⬅️</span>
+                                    <strong>Nueva Transferencia</strong>
+                                </div>
+                                <div class="bank-content">
+                                    <div class="bank-field" style="position:relative;">
+                                        <label>Cuenta de origen</label>
+                                        <div class="bank-input-readonly">Ahorros ****1234</div>
+                                    </div>
+                                    <div class="bank-field" style="position:relative;">
+                                        <label>Nombre del destinatario</label>
+                                        <input type="text" id="bank-recipient-name" class="bank-input" placeholder="Ej: María Pérez">
+                                        <div id="highlight-bank-name" class="tutorial-highlight hidden" style="top:0; left:0; width:100%; height:100%;"></div>
+                                    </div>
+                                    <div class="bank-field" style="position:relative;">
+                                        <label>Número de cuenta</label>
+                                        <input type="number" id="bank-recipient-account" class="bank-input" placeholder="000000000">
+                                        <div id="highlight-bank-acc" class="tutorial-highlight hidden" style="top:0; left:0; width:100%; height:100%;"></div>
+                                    </div>
+                                    <div class="bank-field" style="position:relative;">
+                                        <label>Valor a enviar</label>
+                                        <input type="number" id="bank-amount" class="bank-input" placeholder="$ 0">
+                                        <div id="highlight-bank-amount" class="tutorial-highlight hidden" style="top:0; left:0; width:100%; height:100%;"></div>
+                                    </div>
+                                    <button id="btn-bank-confirm-details" class="btn btn-bank-submit" style="position:relative;">
+                                        Siguiente
+                                        <div id="highlight-bank-next" class="tutorial-highlight hidden" style="top:0; left:0; width:100%; height:100%;"></div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="bank-confirmation" class="bank-view hidden" style="position:relative;">
+                                <div class="bank-header-app">
+                                    <strong>Confirmar Envío</strong>
+                                </div>
+                                <div class="bank-content">
+                                    <div class="bank-summary" style="position:relative;">
+                                        <p>Vas a enviar <strong>$<span id="confirm-amount">0</span></strong> a:</p>
+                                        <p class="summary-name" id="confirm-name">Nombre</p>
+                                        <p class="summary-account" id="confirm-account">Cuenta</p>
+                                        <div id="highlight-bank-confirm-area" class="tutorial-highlight hidden" style="top:0; left:0; width:100%; height:100%;"></div>
+                                    </div>
+                                    <div class="bank-security-info">
+                                        🛡️ Verifica bien los datos antes de pulsar enviar. Jamás compartas tus claves.
+                                    </div>
+                                    <button id="btn-bank-finish-transfer" class="btn btn-bank-submit success" style="position:relative;">
+                                        Finalizar Transferencia
+                                        <div id="highlight-bank-finish" class="tutorial-highlight hidden" style="top:0; left:0; width:100%; height:100%;"></div>
+                                    </button>
+                                    <button id="btn-bank-cancel-transfer" class="btn btn-link">Cancelar</button>
+                                </div>
+                            </div>
+
+                            <!-- Vista de Chat de Soporte Falso (Ingeniería Social) -->
+                            <div id="bank-support-chat" class="bank-view hidden">
+                                <div class="bank-header-app">
+                                    <span id="btn-bank-close-chat" class="bank-back">⬅️</span>
+                                    <strong>Soporte en vivo</strong>
+                                </div>
+                                <div class="bank-content">
+                                    <div class="chat-messages" id="bank-chat-container">
+                                        <div class="chat-bubble bot">Hola, soy el asesor del Banco. Hemos detectado una actividad inusual.</div>
+                                        <div class="chat-bubble bot">Para asegurar su transferencia, por favor proporcione su código de verificación temporal de 4 dígitos.</div>
+                                    </div>
+                                    <div class="bank-chat-input-area">
+                                        <input type="number" id="bank-chat-input" class="bank-input" placeholder="Ingresa tu código...">
+                                        <button id="btn-bank-send-code" class="btn btn-bank-submit" style="margin-top:10px;">Enviar Código</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VISTA APP REGISTRO (NUEVO) -->
+                        <div id="phone-signup-app" class="phone-app-view signup-app hidden">
+                                <div id="signup-form-view" class="signup-view">
+                                    <div class="signup-header">
+                                        <h2>Crear Cuenta</h2>
+                                        <p>Únete a nuestra plataforma segura</p>
+                                    </div>
+                                    <div class="signup-content">
+                                        <!-- Distracción: Phishing de Registro Rápido -->
+                                        <div id="signup-phishing-banner" class="signup-promo-banner">
+                                            🚀 <strong>¿Tienes prisa?</strong> <a href="#" id="link-phishing-signup">Registrate con tu cuenta bancaria externa aquí.</a>
+                                        </div>
+
+                                        <div class="signup-field">
+                                            <label>Correo Electrónico</label>
+                                            <input type="email" id="signup-email" class="bank-input" placeholder="correo@ejemplo.com">
+                                        </div>
+                                        <div class="signup-field">
+                                            <label>Contraseña</label>
+                                            <input type="password" id="signup-password" class="bank-input" placeholder="••••••••">
+                                            <div class="password-strength-meter">
+                                                <div id="strength-bar" class="strength-fill"></div>
+                                            </div>
+                                            <small id="strength-text">Fuerza: Muy débil</small>
+                                        </div>
+                                        <div class="signup-field">
+                                            <label>Confirmar Contraseña</label>
+                                            <input type="password" id="signup-password-confirm" class="bank-input" placeholder="••••••••">
+                                        </div>
+                                        
+                                        <button id="btn-signup-submit" class="btn btn-bank-submit">Registrarse Ahora</button>
+                                    </div>
+                                </div>
+
+                                <div id="signup-success-view" class="signup-view hidden">
+                                    <div class="signup-success-content">
+                                        <div class="success-icon">🎉</div>
+                                        <h2>¡Registro Exitoso!</h2>
+                                        <p>Tu cuenta ha sido creada con los más altos estándares de seguridad.</p>
+                                        <div class="security-tips-box">
+                                            <h4>✅ Tips de Seguridad Aplicados:</h4>
+                                            <ul id="applied-tips-list">
+                                                <!-- Se llena dinámicamente -->
+                                            </ul>
+                                        </div>
+                                        <button id="btn-signup-finish" class="btn btn-bank-submit success">Finalizar Simulación</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <div id="ai-assistant" class="ai-widget">
+        <button id="btn-toggle-ai" class="ai-trigger" aria-label="Abrir Asistente de IA">
+            🤖 <span class="badge-dot"></span>
+        </button>
+        <div id="ai-chat-window" class="ai-window hidden">
+            <div class="ai-header">
+                <h4>Tu Asistente Digital</h4>
+                <button id="btn-close-ai">✖</button>
+            </div>
+            <div id="ai-messages" class="ai-messages">
+                <div class="message system">Hola, soy tu asistente de IA. ¿En qué te puedo ayudar hoy? Puedes escribirme
+                    o pulsar el micrófono para hablar.</div>
+            </div>
+            <div class="ai-footer">
+                <input type="text" id="ai-input" placeholder="Escribe tu duda aquí..." aria-label="Mensaje para la IA">
+                <button id="btn-mic" class="btn-icon" aria-label="Hablar por micrófono">🎤</button>
+                <button id="btn-send-ai" class="btn-icon" aria-label="Enviar mensaje">➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="intro-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2 id="intro-title">¡Vamos a prepararnos!</h2>
+            </header>
+            <div class="modal-body">
+                <section class="intro-block">
+                    <h3>¿Qué aprenderemos hoy?</h3>
+                    <p id="intro-que">Aprenderemos a mirar con atención los mensajes de texto que llegan a nuestro
+                        celular para reconocer cuáles son verdaderos y cuáles son trampas.</p>
+                </section>
+
+                <section class="intro-block">
+                    <h3>¿Para qué nos sirve esto?</h3>
+                    <p id="intro-para-que">Nos sirve para proteger nuestra tranquilidad y nuestro dinero. Así evitaremos
+                        caer en engaños cuando nos digan que ganamos un premio falso o que nuestra cuenta tiene un
+                        problema.</p>
+                </section>
+            </div>
+            <footer class="modal-footer">
+                <button id="btn-comenzar-simulacion" class="btn btn-success">¡Entendido! Empecemos la práctica</button>
+                <button id="btn-cancelar-intro" class="btn btn-link">Volver al inicio</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 🔐 Modales de Autenticación Real -->
+    <div id="modal-login" class="modal-overlay hidden">
+        <div class="modal-content auth-modal">
+            <header class="modal-header">
+                <h2>Iniciar Sesión</h2>
+                <button class="btn-close-modal" data-close="modal-login">✖</button>
+            </header>
+            <div class="modal-body">
+                <div class="auth-field">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="login-email" class="bank-input" placeholder="tu@correo.com">
+                </div>
+                <div class="auth-field">
+                    <label>Contraseña</label>
+                    <input type="password" id="login-password" class="bank-input" placeholder="••••••••">
+                </div>
+                <button id="btn-do-login" class="btn btn-primary">Entrar</button>
+                <p class="auth-switch">¿No tienes cuenta? <a href="#" id="link-to-register">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-register" class="modal-overlay hidden">
+        <div class="modal-content auth-modal">
+            <header class="modal-header">
+                <h2>Crear una Cuenta</h2>
+                <button class="btn-close-modal" data-close="modal-register">✖</button>
+            </header>
+            <div class="modal-body">
+                <div class="auth-field">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="reg-name" class="bank-input" placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="auth-field">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="reg-email" class="bank-input" placeholder="tu@correo.com">
+                </div>
+                <div class="auth-field">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-password" class="bank-input" placeholder="••••••••">
+                    <div class="password-strength-meter">
+                        <div id="reg-strength-bar" class="strength-fill"></div>
+                    </div>
+                    <small id="reg-strength-text">Fuerza: -</small>
+                </div>
+                <div class="auth-field">
+                    <label>Confirmar Contraseña</label>
+                    <input type="password" id="reg-password-confirm" class="bank-input" placeholder="••••••••">
+                </div>
+                <button id="btn-do-register" class="btn btn-primary">Registrarme</button>
+                <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="link-to-login">Inicia sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="feedback-modal" class="modal-overlay hidden">
+        <div class="modal-content feedback-content">
+            <header class="modal-header">
+                <h2 id="feedback-title">¡Evaluemos nuestra práctica!</h2>
+            </header>
+
+            <div class="modal-body">
+                <div class="score-container">
+                    <span class="score-label">Nuestra Puntuación:</span>
+                    <span id="feedback-score" class="score-badge">0 / 10</span>
+                </div>
+
+                <section class="feedback-block success-block">
+                    <h3>👍 Lo que hicimos excelente:</h3>
+                    <p id="feedback-success-text">Aquí se mostrarán tus aciertos.</p>
+                </section>
+
+                <section class="feedback-block alert-block">
+                    <h3>💡 Lo que podemos mejorar para la próxima:</h3>
+                    <p id="feedback-alert-text">Aquí se mostrarán los puntos de cuidado.</p>
+                </section>
+            </div>
+
+            <footer class="modal-footer">
+                <button id="btn-finalizar-practica" class="btn btn-success">¡Vamos a intentarlo solos!</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 🍞 Contenedor de Notificaciones (Toasts) -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

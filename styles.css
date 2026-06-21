@@ -1,0 +1,1826 @@
+/* --- Estilos Globales y Accesibilidad (Mobile-First) --- */
+:root {
+    --primary-color: #0056b3;
+    --secondary-color: #28a745;
+    --background-color: #f8f9fa;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --font-size-base: 18px;
+    /* Fuente ligeramente más grande para legibilidad */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Botones --- */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* --- Encabezado --- */
+.main-header {
+    background-color: white;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.6rem;
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+    padding: 20px;
+}
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* --- Tarjetas (Mobile First: 1 columna) --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+}
+
+/* --- Asistente de IA (Flotante) --- */
+.ai-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.ai-trigger {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #6f42c1;
+    font-size: 1.8rem;
+    border: none;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.badge-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    background-color: #e63946;
+    border-radius: 50%;
+}
+
+.ai-window {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: calc(100% - 40px);
+    max-width: 360px;
+    height: 400px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.ai-header {
+    background-color: #6f42c1;
+    color: white;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.ai-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: 85%;
+}
+
+.message.system {
+    background-color: #f1f3f5;
+    align-self: flex-start;
+}
+
+.message.user {
+    background-color: #e2f0fe;
+    align-self: flex-end;
+}
+
+.ai-footer {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    gap: 8px;
+    background: #f8f9fa;
+}
+
+.ai-footer input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+/* --- Media Query para Pantallas Desktop (PC) --- */
+@media (min-width: 768px) {
+    .main-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 20px 40px;
+    }
+
+    .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 2rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 Columnas en PC */
+        gap: 30px;
+    }
+}
+
+/* --- Estilos para la Pantalla de Introducción (Modal) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 15px;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 550px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header h2 {
+    color: var(--primary-color);
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+.intro-block {
+    background-color: #f0f7ff;
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 6px solid var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.intro-block h3 {
+    font-size: 1.25rem;
+    color: #003366;
+    margin-bottom: 8px;
+}
+
+.intro-block p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.modal-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-success {
+    background-color: var(--secondary-color);
+    color: white;
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 15px;
+}
+
+/* Ajuste de botones en pantallas grandes (PC) */
+@media (min-width: 768px) {
+    .modal-content {
+        padding: 35px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.9rem;
+    }
+}
+
+/* --- Contenedor de Simulación --- */
+.simulation-container {
+    padding: 20px;
+    background-color: #e9ecef;
+    min-height: calc(100vh - 80px);
+}
+
+.simulation-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.simulation-controls {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+}
+
+.sim-instructions {
+    margin: 15px 0;
+    font-size: 1.1rem;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    color: #212529;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+/* --- Simulación de Celular --- */
+.phone-wrapper {
+    width: 100%;
+    max-width: 360px;
+}
+
+.phone-device {
+    background: #333;
+    border: 12px solid #222;
+    border-radius: 36px;
+    padding: 10px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.phone-screen {
+    background: #fff;
+    /* Cambiamos la altura fija por una máxima que se adapte mejor a pantallas pequeñas */
+    height: 75vh;
+    /* Ocupa el 75% de la altura de la pantalla del navegador */
+    min-height: 480px;
+    max-height: 560px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-size: 0.95rem;
+}
+
+/* Barra del Sistema */
+.phone-status-bar {
+    background: #f1f3f5;
+    padding: 4px 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #495057;
+}
+
+.phone-app-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* 🔑 Signup App Styles */
+.signup-app {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.signup-header {
+    background: #1e293b;
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.signup-header h2 { margin: 0; font-size: 1.5rem; }
+.signup-header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.8; }
+
+.signup-content {
+    padding: 20px;
+}
+
+.signup-field {
+    margin-bottom: 20px;
+}
+
+.signup-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+/* 🚀 Promo/Phishing Banner in Signup */
+.signup-promo-banner {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.signup-promo-banner strong { color: #15803d; }
+.signup-promo-banner a { color: #2563eb; font-weight: bold; text-decoration: underline; }
+
+/* 🔒 Password Strength Meter */
+.password-strength-meter {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin: 10px 0 5px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-fill.weak { width: 33%; background-color: #ef4444; }
+.strength-fill.medium { width: 66%; background-color: #f59e0b; }
+.strength-fill.strong { width: 100%; background-color: #10b981; }
+
+#strength-text {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* 🎉 Success View in Signup */
+.signup-success-content {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.security-tips-box {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: left;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.security-tips-box h4 { margin: 0 0 10px; color: #0f172a; }
+.security-tips-box ul { padding-left: 20px; color: #475569; font-size: 0.9rem; }
+.security-tips-box li { margin-bottom: 5px; }
+
+
+/* Encabezados de Apps del celular */
+.app-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.app-header-back {
+    background: #495057;
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Bandeja de Entrada */
+.sms-row {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #dee2e6;
+    cursor: pointer;
+    gap: 12px;
+}
+
+.sms-row.unread {
+    background-color: #f1f8ff;
+}
+
+.sms-avatar {
+    font-size: 1.8rem;
+}
+
+.sms-sender {
+    font-weight: bold;
+    display: block;
+    color: #212529;
+}
+
+.sms-snippet {
+    font-size: 0.85rem;
+    color: #6c757d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+
+.unread-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-left: auto;
+}
+
+/* Vista detalle del mensaje */
+.sms-detail-header {
+    padding: 12px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 0.85rem;
+}
+
+.sms-phone-number {
+    display: block;
+    color: #6c757d;
+}
+
+.sms-body-bubble {
+    background: #e2e3e5;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 15px;
+    line-height: 1.4;
+}
+
+.sms-link {
+    color: #0056b3;
+    text-decoration: underline;
+    font-weight: bold;
+    word-break: break-all;
+    display: block;
+    margin-top: 5px;
+}
+
+/* --- Media Query Desktop --- */
+@media (min-width: 768px) {
+    .simulation-layout {
+        flex-direction: row;
+        justify-content: center;
+        gap: 60px;
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+
+    .simulation-controls {
+        max-width: 350px;
+        text-align: left;
+    }
+}
+
+/* --- Estilos para el Modo Tutorial --- */
+
+/* Recuadro de resaltado interactivo */
+.tutorial-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 4px solid #dc3545;
+    /* Rojo de advertencia */
+    background-color: rgba(220, 53, 69, 0.15);
+    border-radius: 8px;
+    pointer-events: none;
+    /* Permite hacer clic a través de él si es necesario */
+    z-index: 10;
+    animation: parpadeo 1.5s infinite;
+}
+
+/* Resaltado verde para la acción correcta final */
+#highlight-delete {
+    border-color: var(--secondary-color);
+    background-color: rgba(40, 167, 69, 0.15);
+}
+
+@keyframes parpadeo {
+    0% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.3;
+    }
+}
+
+/* Texto destacado de la instrucción del tutorial */
+.tutorial-mode-active {
+    background-color: #fff3cd !important;
+    border: 3px dashed #ffc107 !important;
+}
+
+.tutorial-instruction-box {
+    background-color: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #856404;
+}
+
+/* --- Estilos para la Pantalla de Feedback --- */
+.feedback-content {
+    border-top: 8px solid var(--primary-color);
+    max-width: 500px;
+}
+
+.score-container {
+    text-align: center;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.score-label {
+    display: block;
+    font-size: 1.1rem;
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.score-badge {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.feedback-block {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.success-block {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 5px solid #28a745;
+}
+
+.alert-block {
+    background-color: #fff3cd;
+    color: #856404;
+    border-left: 5px solid #ffc107;
+}
+
+.feedback-block h3 {
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+}
+
+.feedback-block p {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* --- Interfaz de Chat Realista --- */
+.app-header-chat {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.chat-back {
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.chat-contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+}
+
+.btn-chat-delete {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.btn-chat-delete:hover {
+    background-color: #e9ecef;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    background-color: #f4f6f9;
+    position: relative;
+    /* CLAVE: Si el contenido del mensaje o el tutorial crece, 
+       esta zona permitirá deslizar con el dedo sin esconder los botones de abajo */
+    overflow-y: auto;
+}
+
+/* Enlace simulado interactivo real */
+.sms-link-real {
+    color: #0056b3;
+    text-decoration: underline;
+    font-weight: bold;
+    word-break: break-all;
+    display: block;
+    margin-top: 8px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    background-color: rgba(0, 86, 179, 0.05);
+}
+
+.sms-link-real:active {
+    background-color: rgba(0, 86, 179, 0.15);
+}
+
+/* Entrada de texto inferior */
+.chat-footer-input {
+    display: flex;
+    padding: 10px;
+    background: white;
+    border-top: 1px solid #dee2e6;
+    gap: 8px;
+    align-items: center;
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+}
+
+.chat-footer-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.btn-chat-send {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* --- Ajustes para hacer arrastrable el Asistente --- */
+.ai-widget {
+    /* Nos aseguramos de que empiece en una posición base fija */
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    /* Evita que el usuario seleccione texto por error al arrastrar */
+    user-select: none;
+}
+
+.ai-trigger {
+    cursor: grab;
+    /* Muestra una mano abierta para indicar que se puede agarrar */
+}
+
+.ai-trigger:active {
+    cursor: grabbing;
+    /* Muestra la mano cerrada cuando se está arrastrando */
+}
+
+/* --- ACTUALIZACIÓN: Fondos de mensajes flexibles con scroll --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* Cambiado de 'center' a 'flex-start' para que empiece desde arriba si es muy alto */
+    z-index: 2000;
+    padding: 20px 15px;
+    /* Espacio arriba y abajo para que respire en pantallas cortas */
+    overflow-y: auto;
+    /* CLAVE: Si la tarjeta es más alta que la pantalla, permite deslizar toda la pantalla hacia abajo */
+}
+
+/* --- Cabeceras y Pies de Modales Fijos con Contenido Deslizable --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Regresamos a centrado perfecto ya que el modal no va a crecer más de la pantalla */
+    z-index: 2000;
+    padding: 15px;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 550px;
+    /* Ajustamos la altura máxima al 85% de la pantalla del navegador */
+    max-height: 85vh;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    /* CLAVE: Evita que el modal completo genere scroll */
+}
+
+/* Cabecera Fija arriba */
+.modal-header {
+    flex-shrink: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #94a3b8;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.btn-close-modal:hover {
+    color: #ef4444;
+}
+
+.auth-modal {
+    max-width: 400px;
+}
+
+
+/* 🔐 Auth Modal Specifics */
+.auth-field {
+    margin-bottom: 18px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.auth-switch a {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Zona Central: Única sección permitida para hacer scroll vertical */
+.modal-body {
+    flex: 1;
+    /* Ocupa todo el espacio disponible entre la cabecera y el pie */
+    overflow-y: auto;
+    /* CLAVE: El contenido largo se desliza de forma fluida aquí dentro */
+    padding-right: 8px;
+    /* Pequeño espacio para que la barra de scroll no pise el texto */
+    margin-bottom: 15px;
+}
+
+/* Pie Fijo abajo: Los botones siempre estarán visibles en el mismo lugar */
+.modal-footer {
+    flex-shrink: 0;
+    /* Impide que el pie de página se desplace o desaparezca */
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+/* --- Botones y Accesibilidad Comercial --- */
+:root {
+    --primary-color: #0056b3;
+    --secondary-color: #28a745;
+    --warning-color: #ffc107;
+    --background-color: #f8f9fa;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --font-size-base: 18px;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    color: #212529;
+}
+
+.btn-success {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn,
+.btn-icon,
+.chat-back,
+.btn-chat-delete,
+.btn-chat-send {
+    min-width: 44px;
+    min-height: 44px;
+    /* Tamaño de objetivo mínimo según WCAG 2.1 para evitar clics erróneos */
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* El óvalo de borrado dentro de la pantalla del celular debe ser absoluto */
+#highlight-delete {
+    position: absolute !important;
+    top: 5px;
+    /* Ajustado proporcionalmente dentro del app-header-chat */
+    right: 10px;
+    width: 45px;
+    height: 45px;
+    border: 3px solid red;
+    border-radius: 50%;
+    box-shadow: 0 0 8px red;
+    pointer-events: none;
+    /* Permite que el usuario haga clic en la papelera real que está abajo */
+}
+
+.tutorial-highlight {
+    border: 3px dashed red;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    position: absolute;
+    width: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* --- Distribución del Encabezado --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /* Espacio sutil entre el botón de casa y el logo */
+}
+
+/* --- Botón Volver al Inicio (Estilo sutil y no invasivo) --- */
+.btn-back-home {
+    background: none;
+    border: none;
+    color: #495057;
+    /* Color neutro para que no sea invasivo */
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-back-home:hover {
+    background-color: #f1f3f5;
+    color: var(--primary-color);
+}
+
+/* Asegurar que los botones tipo link tengan un tamaño mínimo accesible */
+.btn-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* --- Distribución del Encabezado (Sticky/Fijo en la parte superior) --- */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    /* Asegura que la barra siempre quede por encima del celular y los modales */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    /* Sombra sutil para dar sensación de flotado */
+}
+
+/* --- Distribución del Encabezado (Sticky/Fijo) --- */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: padding 0.2s ease, background-color 0.2s ease;
+}
+
+/* Variante compacta cuando estamos dentro de una simulación */
+.main-header.compact-mode {
+    padding: 6px 16px;
+    /* Reduce drásticamente el espacio que roba arriba */
+    justify-content: flex-start;
+    /* Alinea el botón de regreso a la izquierda */
+    background-color: #f1f3f5;
+    /* Un tono ligeramente diferente para denotar el entorno seguro */
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* --- Botón Volver al Inicio (Estilo limpio) --- */
+.btn-back-home {
+    background: none;
+    border: none;
+    color: #495057;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.btn-back-home:hover {
+    color: var(--primary-color);
+}
+
+/* 👤 User Profile (Header) */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f1f3f5;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #dee2e6;
+}
+
+.user-avatar {
+    font-size: 1.2rem;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+.btn-logout-icon {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-logout-icon:hover {
+    background-color: #dee2e6;
+}
+
+/* --- Sección de Logros --- */
+.achievements-container {
+    margin-top: 40px;
+    padding: 24px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.achievements-subtitle {
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.achievements-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.achievement-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background-color: #f8f9fa;
+    border-left: 5px solid #6c757d;
+    border-radius: 8px;
+    gap: 16px;
+}
+
+/* Colores dinámicos según el estado */
+.achievement-card.success-status {
+    border-left-color: var(--secondary-color);
+}
+
+.achievement-card.warning-status {
+    border-left-color: var(--warning-color);
+}
+
+.achievement-card.danger-status {
+    border-left-color: red;
+}
+
+.achievement-card.locked {
+    opacity: 0.6;
+    background-color: #e9ecef;
+}
+
+.achievement-icon {
+    font-size: 2rem;
+}
+
+.achievement-info {
+    flex-grow: 1;
+}
+
+.achievement-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.1rem;
+}
+
+.status-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+.achievement-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.score-badge {
+    background-color: #e9ecef;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #212529;
+}
+
+.score-badge.locked {
+    color: #6c757d;
+}
+
+/* Barra de progreso */
+.progress-bar-container {
+    width: 100%;
+    max-width: 250px;
+    background-color: #dee2e6;
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* Responsivo rápido para pantallas pequeñas */
+@media (max-width: 600px) {
+    .achievement-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .achievement-action {
+        width: 100%;
+        align-items: flex-start;
+    }
+}
+
+/* =========================================================================
+   🧭 ESTILOS PARA LAS PESTAÑAS DE NAVEGACIÓN (PANTALLA INICIAL)
+   ========================================================================= */
+.main-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 8px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #6c757d;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    min-height: 48px;
+    /* Reducción de fricción para pulsar fácilmente */
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: #f1f3f5;
+    color: #212529;
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom: 4px solid var(--primary-color);
+    background-color: #e8f4fd;
+}
+
+.view-section {
+    transition: opacity 0.2s ease;
+}
+
+/* =========================================================================
+   🏆 PANEL DE LOGROS Y PROGRESO
+   ========================================================================= */
+.achievements-container {
+    padding: 24px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.achievements-subtitle {
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.achievements-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.achievement-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background-color: #f8f9fa;
+    border-left: 6px solid #6c757d;
+    /* Borde neutro por defecto */
+    border-radius: 8px;
+    gap: 16px;
+}
+
+/* Estados dinámicos basados en el rendimiento */
+.achievement-card.success-status {
+    border-left-color: var(--secondary-color);
+}
+
+.achievement-card.warning-status {
+    border-left-color: var(--warning-color);
+}
+
+.achievement-card.danger-status {
+    border-left-color: #dc3545;
+}
+
+.achievement-card.locked {
+    opacity: 0.55;
+    background-color: #e9ecef;
+}
+
+.achievement-icon {
+    font-size: 2rem;
+}
+
+.achievement-info {
+    flex-grow: 1;
+}
+
+.achievement-info h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.1rem;
+}
+
+.status-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+.achievement-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.score-badge {
+    background-color: #e9ecef;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #212529;
+}
+
+.score-badge.locked {
+    color: #6c757d;
+}
+
+/* Barra de Progreso Visual */
+.progress-bar-container {
+    width: 100%;
+    max-width: 280px;
+    background-color: #dee2e6;
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* Ajuste rápido para pantallas móviles pequeñas */
+@media (max-width: 600px) {
+    .achievement-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .achievement-action {
+        width: 100%;
+        align-items: flex-start;
+    }
+}
+
+/* =========================================================================
+   🏦 ESTILOS DE LA APP BANCARIA (Premium Look)
+   ========================================================================= */
+.bank-app {
+    background-color: #f4f7f6;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.bank-header-app {
+    background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.bank-back {
+    cursor: pointer;
+    font-size: 1.2rem;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bank-logo {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.bank-user-thumb {
+    width: 35px;
+    height: 35px;
+    background: #FFD700;
+    color: #1a237e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.bank-content {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.account-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-left: 5px solid #FFD700;
+}
+
+.account-label {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.account-balance {
+    color: #1a237e;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.bank-quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-bank-action {
+    background: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.btn-bank-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.action-icon {
+    font-size: 1.5rem;
+}
+
+.action-label {
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Formulario */
+.bank-field {
+    margin-bottom: 18px;
+}
+
+.bank-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.bank-input, .bank-input-readonly {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    background: white;
+}
+
+.bank-input:focus {
+    outline: none;
+    border-color: #0d47a1;
+    box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+}
+
+.bank-input-readonly {
+    background: #f1f3f5;
+    color: #777;
+    border-color: transparent;
+}
+
+.btn-bank-submit {
+    width: 100%;
+    padding: 14px;
+    background: #1a237e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 10px;
+    cursor: pointer;
+    min-height: 48px;
+}
+
+.btn-bank-submit.success {
+    background: #2e7d32;
+}
+
+/* Confirmación */
+.bank-summary {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px dashed #bbb;
+    margin-bottom: 20px;
+}
+
+.summary-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 10px 0 5px;
+    color: #1a237e;
+}
+
+.summary-account {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.bank-security-info {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #795548;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* 🚨 Banner de Alerta Phishing (Banco) */
+.bank-alert-banner {
+    background: #dc3545;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin: 0 0 15px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: pulse-danger 2s infinite;
+}
+
+.bank-alert-banner a {
+    color: white;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+@keyframes pulse-danger {
+    0% { background-color: #dc3545; }
+    50% { background-color: #b71c1c; }
+    100% { background-color: #dc3545; }
+}
+
+/* 🎧 Soporte Chat UI */
+.bank-support-icon {
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-right: 15px;
+}
+
+.bank-support-icon:hover {
+    transform: scale(1.1);
+}
+
+.chat-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding-bottom: 15px;
+    min-height: 250px;
+}
+
+.chat-bubble {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.chat-bubble.bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-bottom-left-radius: 4px;
+}
+
+.bank-chat-input-area {
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    flex-direction: column;
+}
+
+/* 🍞 Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    width: 90%;
+    max-width: 400px;
+}
+
+.toast {
+    background: rgba(15, 23, 42, 0.9);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: toast-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.toast.warning {
+    border-left: 5px solid #fbbf24;
+}
+
+.toast.error {
+    border-left: 5px solid #ef4444;
+}
+
+.toast.success {
+    border-left: 5px solid #10b981;
+}
+
+@keyframes toast-in {
+    from { transform: translateY(50px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes toast-out {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-20px) scale(0.9); opacity: 0; }
+}
+
+
+
+
+
+/* 🖼️ Logo Branding Style */
+.logo-img {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+    border: 2px solid #dee2e6;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
