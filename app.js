@@ -806,12 +806,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (score >= 9) {
                 cardAchieveSignup.classList.add('success-status');
                 signupStatusText.innerHTML = "🟢 <strong>¡Perfil Seguro!</strong> Sabes crear contraseñas fuertes y no caes en banners engañosos.";
+                signupProgressBar.style.backgroundColor = "var(--secondary-color)";
             } else if (score >= 6) {
                 cardAchieveSignup.classList.add('warning-status');
                 signupStatusText.innerHTML = "🟡 <strong>¡Bien, pero ojo!</strong> Tu contraseña es algo débil. Intenta usar más caracteres y símbolos.";
+                signupProgressBar.style.backgroundColor = "var(--warning-color)";
             } else {
                 cardAchieveSignup.classList.add('danger-status');
                 signupStatusText.innerHTML = "🔴 <strong>¡Alerta Roja!</strong> Caímos en un phishing de registro. Nunca entregues tus claves externas.";
+                signupProgressBar.style.backgroundColor = "#dc3545";
             }
         }
 
@@ -829,9 +832,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (score >= 9) {
                 cardAchieveBank.classList.add('success-status');
                 bankStatusText.innerHTML = "🟢 <strong>¡Operación Segura!</strong> Realizaste la transferencia verificando cada detalle sin riesgos.";
+                bankProgressBar.style.backgroundColor = "var(--secondary-color)";
             } else {
                 cardAchieveBank.classList.add('danger-status');
                 bankStatusText.innerHTML = "🔴 <strong>Atención al detalle.</strong> Hubo puntos de riesgo que podemos mejorar.";
+                bankProgressBar.style.backgroundColor = "#dc3545";
             }
         }
     }
